@@ -1,22 +1,133 @@
 @import "tailwindcss";
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+
   body {
     cursor: default;
+    min-width: 320px;
+    background: transparent;
+    color: var(--color-text-primary);
+    font-family: "Inter", sans-serif;
   }
 }
 
-/* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #090a0f;
+  background: var(--color-scrollbar-track);
 }
 ::-webkit-scrollbar-thumb {
-  background: #27272a;
+  background: var(--color-scrollbar-thumb);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #6366f1;
+  background: var(--color-accent);
+}
+
+::selection {
+  color: var(--color-page);
+  background: var(--color-accent);
+}
+
+.hero-grid-lines {
+  background-image:
+    linear-gradient(var(--color-hero-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-hero-grid) 1px, transparent 1px);
+  background-size: 34px 34px;
+  mask-image: linear-gradient(to bottom, black, transparent 88%);
+}
+
+.hero-orbit {
+  animation: orbit 26s linear infinite;
+}
+
+.hero-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.marquee-track {
+  animation: marquee 34s linear infinite;
+}
+
+.project-art-marvel {
+  background:
+    radial-gradient(
+      ellipse at 68% 32%,
+      var(--color-project-marvel-glow),
+      transparent 28%
+    ),
+    linear-gradient(
+      132deg,
+      var(--color-project-marvel-base),
+      var(--color-project-marvel) 58%,
+      var(--color-project-marvel-end)
+    );
+}
+
+.project-art-pasta {
+  background:
+    radial-gradient(
+      ellipse at 72% 45%,
+      var(--color-project-pasta-glow),
+      transparent 21%
+    ),
+    linear-gradient(
+      128deg,
+      var(--color-project-pasta-base),
+      var(--color-project-pasta) 66%,
+      var(--color-project-pasta-end)
+    );
+}
+
+.project-art-shop {
+  background:
+    radial-gradient(
+      ellipse at 72% 35%,
+      var(--color-project-shop-glow),
+      transparent 23%
+    ),
+    linear-gradient(
+      128deg,
+      var(--color-project-shop-base),
+      var(--color-project-shop) 66%,
+      var(--color-project-shop-end)
+    );
+}
+
+@keyframes orbit {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

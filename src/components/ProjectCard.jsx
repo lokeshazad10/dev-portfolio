@@ -1,8 +1,13 @@
-import React, { useRef, useState } from 'react';
+import { useRef, useState } from "react";
 
-export default function TiltCard({ children, className = '', isDarkMode = true }) {
+export default function ProjectCard({ children, className = "" }) {
   const cardRef = useRef(null);
-  const [tilt, setTilt] = useState({ rotateX: 0, rotateY: 0, glareX: 50, glareY: 50 });
+  const [tilt, setTilt] = useState({
+    rotateX: 0,
+    rotateY: 0,
+    glareX: 50,
+    glareY: 50,
+  });
   const [isHovered, setIsHovered] = useState(false);
 
   const handleMouseMove = (e) => {
@@ -11,10 +16,10 @@ export default function TiltCard({ children, className = '', isDarkMode = true }
     const rect = card.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
-    
+
     const centerX = rect.width / 2;
     const centerY = rect.height / 2;
-    
+
     const rotateX = ((y - centerY) / centerY) * -9;
     const rotateY = ((x - centerX) / centerX) * 9;
 
@@ -40,19 +45,19 @@ export default function TiltCard({ children, className = '', isDarkMode = true }
       style={{
         transform: isHovered
           ? `perspective(1000px) rotateX(${tilt.rotateX}deg) rotateY(${tilt.rotateY}deg) scale3d(1.02, 1.02, 1.02)`
-          : 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)',
-        transition: isHovered ? 'transform 0.08s ease-out' : 'transform 0.5s cubic-bezier(0.2, 0, 0, 1)',
+          : "perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)",
+        transition: isHovered
+          ? "transform 0.08s ease-out"
+          : "transform 0.5s cubic-bezier(0.2, 0, 0, 1)",
       }}
-      className={`relative overflow-hidden rounded-2xl border backdrop-blur-xl shadow-xl ${
-        isDarkMode ? 'border-zinc-800 bg-zinc-900/60 shadow-zinc-950/30' : 'border-zinc-200 bg-white/80 shadow-zinc-200/80'
-      } ${className}`}
+      className={`relative overflow-hidden rounded-2xl border border-(--color-border) bg-(--color-surface) backdrop-blur-xl shadow-(--shadow-card) ${className}`}
     >
       {/* Dynamic Specular Glare */}
       {isHovered && (
         <div
           className="pointer-events-none absolute -inset-px transition-opacity duration-300 opacity-60 z-10"
           style={{
-            background: `radial-gradient(400px circle at ${tilt.glareX}% ${tilt.glareY}%, rgba(99, 102, 241, 0.15), transparent 70%)`,
+            background: `radial-gradient(400px circle at ${tilt.glareX}% ${tilt.glareY}%, var(--color-glare), transparent 70%)`,
           }}
         />
       )}

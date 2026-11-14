@@ -1,6 +1,11 @@
-import React, { useRef, useState } from 'react';
+import { useRef, useState } from "react";
 
-export default function MagneticButton({ children, className = '', onClick, href }) {
+export default function MagneticButton({
+  children,
+  className = "",
+  onClick,
+  href,
+}) {
   const btnRef = useRef(null);
   const [offset, setOffset] = useState({ x: 0, y: 0 });
 
@@ -18,7 +23,7 @@ export default function MagneticButton({ children, className = '', onClick, href
     setOffset({ x: 0, y: 0 });
   };
 
-  const Component = href ? 'a' : 'button';
+  const Component = href ? "a" : "button";
 
   return (
     <Component
@@ -29,7 +34,10 @@ export default function MagneticButton({ children, className = '', onClick, href
       onMouseLeave={handleMouseLeave}
       style={{
         transform: `translate3d(${offset.x}px, ${offset.y}px, 0)`,
-        transition: offset.x === 0 ? 'transform 0.4s cubic-bezier(0.2, 0, 0, 1)' : 'transform 0.05s linear',
+        transition:
+          offset.x === 0
+            ? "transform 0.4s cubic-bezier(0.2, 0, 0, 1)"
+            : "transform 0.05s linear",
       }}
       className={`inline-flex items-center justify-center font-medium transition-colors select-none ${className}`}
     >
