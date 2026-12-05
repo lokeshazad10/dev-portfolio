@@ -1,9 +1,19 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Inter";
+  src: url("./assets/fonts/Inter_Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
   }
 
   body {
@@ -12,6 +22,21 @@
     background: transparent;
     color: var(--color-text-primary);
     font-family: "Inter", sans-serif;
+    overflow-x: clip;
+  }
+
+  img,
+  svg,
+  video,
+  canvas {
+    max-width: 100%;
+  }
+
+  h1,
+  h2,
+  h3,
+  p {
+    overflow-wrap: break-word;
   }
 }
 
@@ -52,6 +77,72 @@
 
 .marquee-track {
   animation: marquee 34s linear infinite;
+}
+
+.page-transition {
+  animation: page-enter 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.nav-underline {
+  position: relative;
+}
+
+.nav-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.35rem;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-underline:hover::after,
+.nav-underline.is-active::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.nav-dropdown {
+  transform-origin: top center;
+  transition:
+    opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0.28s;
+}
+
+.nav-dropdown[data-open="false"] {
+  opacity: 0;
+  transform: translateY(-10px) scale(0.97);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.nav-dropdown[data-open="true"] {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.nav-dropdown[data-open="true"] .nav-dropdown-item {
+  animation: nav-item-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.nav-dropdown[data-open="true"] .nav-dropdown-item:nth-child(1) {
+  animation-delay: 40ms;
+}
+.nav-dropdown[data-open="true"] .nav-dropdown-item:nth-child(2) {
+  animation-delay: 90ms;
+}
+.nav-dropdown[data-open="true"] .nav-dropdown-item:nth-child(3) {
+  animation-delay: 140ms;
+}
+.nav-dropdown[data-open="true"] .nav-dropdown-item:nth-child(4) {
+  animation-delay: 190ms;
 }
 
 .project-art-marvel {
@@ -118,6 +209,30 @@
 @keyframes marquee {
   to {
     transform: translateX(-50%);
+  }
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes nav-item-in {
+  from {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
   }
 }
 

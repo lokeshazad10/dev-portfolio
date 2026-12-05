@@ -1,3 +1,5 @@
+import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
 import CustomCursor from "../components/CustomCursor";
 import DotGrid from "../components/Dotgrid";
 import SiteFooter from "../components/layout/SiteFooter";
@@ -10,6 +12,12 @@ import ProjectsSection from "../components/sections/ProjectsSection";
 import SkillsMarquee from "../components/sections/SkillsMarquee";
 
 export default function Home({ page = "home", isDarkMode, onToggleTheme }) {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
   return (
     <div
       data-theme={isDarkMode ? "dark" : "light"}
@@ -20,8 +28,8 @@ export default function Home({ page = "home", isDarkMode, onToggleTheme }) {
         className="pointer-events-none fixed inset-0 z-0 opacity-55"
       >
         <DotGrid
-          baseColor={isDarkMode ? "#9ba88d" : "#a4b18e"}
-          activeColor={isDarkMode ? "#d3f27d" : "#668b2b"}
+          baseColor={isDarkMode ? "#4b5058" : "#d5d7da"}
+          activeColor={isDarkMode ? "#d1d5db" : "#343a40"}
           dotSize={3}
           gap={20}
           proximity={150}
@@ -46,11 +54,13 @@ export default function Home({ page = "home", isDarkMode, onToggleTheme }) {
 
         <SiteHeader isDarkMode={isDarkMode} onToggleTheme={onToggleTheme} />
 
-        <main>
+        <main key={pathname} className="page-transition">
           {page === "home" && <HeroSection />}
           {page === "home" && <SkillsMarquee />}
           {(page === "home" || page === "about") && <AboutSection />}
-          {(page === "home" || page === "projects") && <ProjectsSection />}
+          {(page === "home" || page === "projects") && (
+            <ProjectsSection page={page} />
+          )}
           {(page === "home" || page === "education") && <EducationSection />}
           {(page === "home" || page === "contact") && <ContactSection />}
         </main>

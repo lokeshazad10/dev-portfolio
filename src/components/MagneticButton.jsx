@@ -8,6 +8,7 @@ export default function MagneticButton({
 }) {
   const btnRef = useRef(null);
   const [offset, setOffset] = useState({ x: 0, y: 0 });
+  const [isHovered, setIsHovered] = useState(false);
 
   const handleMouseMove = (e) => {
     const rect = btnRef.current?.getBoundingClientRect();
@@ -20,6 +21,7 @@ export default function MagneticButton({
   };
 
   const handleMouseLeave = () => {
+    setIsHovered(false);
     setOffset({ x: 0, y: 0 });
   };
 
@@ -30,16 +32,18 @@ export default function MagneticButton({
       ref={btnRef}
       href={href}
       onClick={onClick}
+      onMouseEnter={() => setIsHovered(true)}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       style={{
-        transform: `translate3d(${offset.x}px, ${offset.y}px, 0)`,
-        transition:
-          offset.x === 0
-            ? "transform 0.4s cubic-bezier(0.2, 0, 0, 1)"
-            : "transform 0.05s linear",
+        transform: `translate3d(${offset.x}px, ${offset.y}px, 0) scale(${
+          isHovered ? 1.035 : 1
+        })`,
+        transition: isHovered
+          ? "transform 0.12s ease-out"
+          : "transform 0.45s cubic-bezier(0.2, 0, 0, 1)",
       }}
-      className={`inline-flex items-center justify-center font-medium transition-colors select-none ${className}`}
+      className={`inline-flex items-center justify-center font-medium transition-colors select-none will-change-transform ${className}`}
     >
       {children}
     </Component>

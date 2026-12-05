@@ -2,7 +2,7 @@ import { GraduationCap, Layers3 } from "lucide-react";
 
 export default function EducationSection() {
   return (
-    <section id="experience" className="mx-auto max-w-6xl px-6 py-20 sm:py-28">
+    <section id="experience" className="mx-auto max-w-6xl px-5 py-20 sm:px-6 sm:py-28">
       <div className="grid gap-12 md:grid-cols-[0.7fr_1.3fr] md:gap-20">
 <div>
   <p className="mb-5 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.2em] text-(--color-accent)">
